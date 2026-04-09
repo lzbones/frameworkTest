@@ -1,9 +1,9 @@
+// [AUTO-GENERATED] by MBD Codegen. Do not edit manually.
 #pragma once
 
 #include "Func1.hpp"
 #include "Func2.hpp"
 #include "FuncModule.hpp"
-
 
 namespace control {
 
@@ -22,13 +22,13 @@ struct Func3Traits {
   };
 
   struct State {
-    // 作为一个组合容器，自身无需额外状态，底层模块状态由底层实例自维护
   };
 
   struct Sub {
     Func1 f1;
     Func2 f2;
   };
+
 };
 
 class Func3 : public FuncModule<Func3Traits> {

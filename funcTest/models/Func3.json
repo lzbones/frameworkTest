@@ -1,0 +1,30 @@
+{
+  "name": "Func3",
+  "includes": ["Func1.hpp", "Func2.hpp", "FuncModule.hpp"],
+  "ports": {
+    "Input": ["Real value = 0.0;"],
+    "Output": ["Real out1 = 0.0;", "Real out2 = 0.0;"],
+    "Param": ["Real in2_const = 0.0;"],
+    "State": [],
+    "Sub": ["Func1 f1;", "Func2 f2;"]
+  },
+  "execution_sequence": [
+    {
+      "node": "f1",
+      "type": "Func1",
+      "inputs": {"value": "input.value"}
+    },
+    {
+      "node": "f2",
+      "type": "Func2",
+      "inputs": {
+        "in1": "f1_out.result",
+        "in2": "param_.in2_const"
+      }
+    }
+  ],
+  "outputs": {
+    "out1": "f2_out.out1",
+    "out2": "f2_out.out2"
+  }
+}
