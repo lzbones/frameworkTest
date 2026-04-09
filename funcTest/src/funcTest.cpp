@@ -1,37 +1,39 @@
+#include "../include/Func1.hpp"
+#include "../include/Func2.hpp"
 #include "../include/Func3.hpp"
 #include <iostream>
 
 int main() {
   using namespace control;
-  std::cout << "--- Func3 Topology Demo ---\n\n";
+  std::cout << "--- Func3 Topology Demo (DI with SubFunc) ---\n\n";
 
-  // 使用组合建造者，将所有零散的配置整合在一起
-  Func3 f3 = Func3Builder()
-                 .withF1Multiplier(2.0)
-                 .withF2Multiplier(3.0)
-                 .withIn2Const(2.0)
-                 .build();
+  // 1. 外部独立实例化并配置 Func1
+  Func1 f1(Func1Traits::Param{.multiplier = 2.0});
+  f1.setState({.offset = 1.0});
 
-  // Func3 的输入输出格式已经与子组件做好了特性隔离
+  // 2. 外部独立实例化并配置 Func2
+  Func2 f2(Func2Traits::Param{.m = 3.0});
+  f2.setState({.s = 0.5});
+
+  // 3. 将组装好的实体依赖注入给 Func3 的专属托盘 (Sub)
+  Func3 f3(
+      Func3Traits::Param{.in2_const = 2.0},
+      Func3Traits::Sub{
+          .f1 = std::move(f1),
+          .f2 = std::move(f2)
+      }
+  );
+
+  // Func3 闭环输入
   Func3::Input input = {.value = 5.0};
   Func3::Output output;
 
-  // 结构化聚合所有组件的状态
-  Func3::State state = {
-      .s1 = {.offset = 1.0},
-      .s2 = {.s = 0.5}
-  };
-  
-  f3.setState(state);
-  
-  // 仅对外暴漏最顶层的单次运行函数
+  // 验证拓扑
   f3.run(input, output);
 
   std::cout << "[Func3 Integrated Pipeline Test]\n";
   std::cout << "  Input:  value=" << input.value << "\n";
-  std::cout << "  State:  f1.offset=" << state.s1.offset
-            << ", f2.s=" << state.s2.s << "\n";
-  std::cout << "  Param:  f1.multiplier=2.0, f2.m=3.0, in2_const=2.0\n\n";
+  std::cout << "  Param:  in2_const=2.0 (inner parameters natively carried by f1/f2)\n\n";
 
   std::cout << "  Output Pipeline Results:\n";
   std::cout << "   - Out1_final: " << output.out1 << "\n";

@@ -25,26 +25,18 @@ struct Func2Traits {
   struct State {
     Real s = 0.0;
   };
+
+  struct Sub {
+      // 底部节点，不调子节点
+  };
 };
 
 // 核心组件 Func2 声明
 class Func2 : public FuncModule<Func2Traits> {
 public:
-  explicit Func2(const Param &param);
+  using FuncModule::FuncModule;
 
   void run(const Input &input, Output &output) override;
-};
-
-class Func2Builder {
-public:
-  Func2Builder() = default;
-
-  Func2Builder &withMultiplier(Real multiplier);
-
-  [[nodiscard]] Func2 build() const;
-
-private:
-  Func2::Param param_;
 };
 
 } // namespace control

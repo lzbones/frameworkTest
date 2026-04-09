@@ -23,26 +23,18 @@ struct Func1Traits {
   struct State {
     Real offset = 0.0;
   };
+  
+  struct Sub {
+      // 底部节点，不调子节点
+  };
 };
 
 // 核心组件 Func1 声明
 class Func1 : public FuncModule<Func1Traits> {
 public:
-  explicit Func1(const Param &param);
+  using FuncModule::FuncModule; // 零样板代码：引入全套基类实例化方法，再也不用改构造
 
   void run(const Input &input, Output &output) override;
-};
-
-class Func1Builder {
-public:
-  Func1Builder() = default;
-
-  Func1Builder &withMultiplier(Real multiplier);
-
-  [[nodiscard]] Func1 build() const;
-
-private:
-  Func1::Param param_;
 };
 
 } // namespace control
