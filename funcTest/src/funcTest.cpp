@@ -1,45 +1,42 @@
-#include "../include/func1.hpp"
-#include "../include/func2.hpp"
+#include "../include/Func3.hpp"
 #include <iostream>
 
 int main() {
-    using namespace control;
-    std::cout << "--- Func1 & Func2 Standalone Demo ---\n\n";
+  using namespace control;
+  std::cout << "--- Func3 Topology Demo ---\n\n";
 
-    // 1. 测试 Func1 的黑盒调用
-    Func1 f1 = Func1Builder().withMultiplier(2.0).build();
-    Func1::Input in1 = { .value = 5.0 };
-    Func1::Output out1;
-    Func1::State s1 = { .offset = 1.0 };
-    f1.setState(s1);
+  // 使用组合建造者，将所有零散的配置整合在一起
+  Func3 f3 = Func3Builder()
+                 .withF1Multiplier(2.0)
+                 .withF2Multiplier(3.0)
+                 .withIn2Const(2.0)
+                 .build();
 
-    f1.run(in1, out1);
-    
-    std::cout << "[Func1 Test]\n";
-    std::cout << "  Rule:   result = (value + offset) * multiplier\n";
-    std::cout << "  Input:  value=" << in1.value << "\n";
-    std::cout << "  State:  offset=" << s1.offset << "\n"; 
-    std::cout << "  Param:  multiplier=2.0\n";
-    std::cout << "  Result: " << out1.result << "\n\n";
+  // Func3 的输入输出格式已经与子组件做好了特性隔离
+  Func3::Input input = {.value = 5.0};
+  Func3::Output output;
 
-    // 2. 测试改名后的 Func2 
-    Func2 f2 = Func2Builder().withMultiplier(3.0).build();
-    Func2::Input in2 = { .in1 = 10.0, .in2 = 2.0 };
-    Func2::Output out2;
-    Func2::State s2 = { .s = 0.5 };
-    f2.setState(s2);
+  // 结构化聚合所有组件的状态
+  Func3::State state = {
+      .s1 = {.offset = 1.0},
+      .s2 = {.s = 0.5}
+  };
+  
+  f3.setState(state);
+  
+  // 仅对外暴漏最顶层的单次运行函数
+  f3.run(input, output);
 
-    f2.run(in2, out2);
-    
-    std::cout << "[Func2 Test]\n";
-    std::cout << "  Rule1:  out1 = (in1 + in2 + s) * m\n";
-    std::cout << "  Rule2:  out2 = in1 - in2\n";
-    std::cout << "  Input:  in1=" << in2.in1 << ", in2=" << in2.in2 << "\n";
-    std::cout << "  State:  s=" << s2.s << "\n";
-    std::cout << "  Param:  m=3.0\n";
-    std::cout << "  Out1:   " << out2.out1 << "\n";
-    std::cout << "  Out2:   " << out2.out2 << "\n\n";
+  std::cout << "[Func3 Integrated Pipeline Test]\n";
+  std::cout << "  Input:  value=" << input.value << "\n";
+  std::cout << "  State:  f1.offset=" << state.s1.offset
+            << ", f2.s=" << state.s2.s << "\n";
+  std::cout << "  Param:  f1.multiplier=2.0, f2.m=3.0, in2_const=2.0\n\n";
 
-    std::cout << "--- End of Standalone Demo ---\n";
-    return 0;
+  std::cout << "  Output Pipeline Results:\n";
+  std::cout << "   - Out1_final: " << output.out1 << "\n";
+  std::cout << "   - Out2_final: " << output.out2 << "\n\n";
+
+  std::cout << "--- End of Demo ---\n";
+  return 0;
 }
