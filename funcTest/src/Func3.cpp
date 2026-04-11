@@ -1,5 +1,4 @@
 #include "../include/Func3.hpp"
-#include <iostream>
 
 namespace control {
 
@@ -23,7 +22,9 @@ void Func3::run(const Input &input, Output &output) {
       f2In.in1 = f1Out.result;
       f2In.in2 = param_.in2Const;
       sub_.f2.run(f2In, f2Out);
+
     }
+
   }
 
   // Output mapping

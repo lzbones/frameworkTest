@@ -22,9 +22,9 @@ public:
   using State = typename Traits::State;
   using Sub = typename Traits::Sub;
 
-  explicit FuncModule(Param param = Param{}, Sub sub = Sub{}) 
+  explicit FuncModule(Param param = Param{}, Sub sub = Sub{})
       : param_(std::move(param)), sub_(std::move(sub)) {}
-      
+
   virtual ~FuncModule() = default;
 
   // 非共性接口
