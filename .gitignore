@@ -9,3 +9,8 @@ build/
 **/build/
 *.o
 *.d
+.DS_Store
+funcTest/build/Func3.o
+funcTest/build/funcTest.d
+funcTest/build/funcTest.o
+funcTest/build/test_funcs

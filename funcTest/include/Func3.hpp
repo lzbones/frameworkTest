@@ -18,17 +18,15 @@ struct Func3Traits {
   };
 
   struct Param {
-    Real in2_const = 0.0;
+    Real in2Const = 0.0;
   };
 
-  struct State {
-  };
+  struct State {};
 
   struct Sub {
     Func1 f1;
     Func2 f2;
   };
-
 };
 
 class Func3 : public FuncModule<Func3Traits> {
